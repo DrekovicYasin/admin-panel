@@ -71,3 +71,13 @@ export default defineConfig([
   },
 ])
 ```
+
+## Firebase Tenant (User Pool) Desteği
+
+Bu proje Firebase Auth için tenant bazlı giriş destekler (Firebase Identity Platform multi-tenancy).
+
+1. Firebase Console > **Build > Authentication** altında **Multi-tenancy** özelliğini (Identity Platform) açın.
+2. Yeni tenant oluşturun ve **Tenant ID** değerini alın.
+3. Uygulamada `src/config/tenants.js` içine tenant ekleyin:
+   - `{ id: "TENANT_ID", label: "Tenant Adı" }`
+4. Login ekranından ilgili tenant’ı seçip giriş yapın (seçim `localStorage`’a kaydedilir).

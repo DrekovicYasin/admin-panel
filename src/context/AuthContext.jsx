@@ -1,8 +1,11 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { auth } from "../config/firebase";
-import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
+import { auth, setAuthTenantId } from "../config/firebase";
+import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
+import { DEFAULT_TENANT_ID } from "../config/tenants";
 
 const AuthContext = createContext();
+
+const TENANT_STORAGE_KEY = "saloon_admin_tenant_id";
 
 export function useAuth() {
     return useContext(AuthContext);
@@ -11,6 +14,13 @@ export function useAuth() {
 export function AuthProvider({ children }) {
     const [currentUser, setCurrentUser] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [tenantId, setTenantIdState] = useState(() => {
+        try {
+            return localStorage.getItem(TENANT_STORAGE_KEY) ?? DEFAULT_TENANT_ID;
+        } catch {
+            return DEFAULT_TENANT_ID;
+        }
+    });
 
     const adminEmails = [
         "yasingulsuyu@gmail.com",
@@ -18,7 +28,26 @@ export function AuthProvider({ children }) {
         "by.rafet.tanriverdi@gmail.com"
     ];
 
-    async function login(email, password) {
+    function setTenantId(nextTenantId) {
+        const normalized = nextTenantId ?? "";
+        setTenantIdState(normalized);
+        setAuthTenantId(normalized);
+        try {
+            localStorage.setItem(TENANT_STORAGE_KEY, normalized);
+        } catch {
+            // ignore
+        }
+    }
+
+    async function login(email, password, nextTenantId = tenantId) {
+        setAuthTenantId(nextTenantId);
+        setTenantIdState(nextTenantId);
+        try {
+            localStorage.setItem(TENANT_STORAGE_KEY, nextTenantId ?? "");
+        } catch {
+            // ignore
+        }
+
         const userCredential = await signInWithEmailAndPassword(auth, email, password);
         const user = userCredential.user;
 
@@ -35,11 +64,34 @@ export function AuthProvider({ children }) {
         }
     }
 
+    async function register(email, password, nextTenantId = tenantId) {
+        setAuthTenantId(nextTenantId);
+        setTenantIdState(nextTenantId);
+        try {
+            localStorage.setItem(TENANT_STORAGE_KEY, nextTenantId ?? "");
+        } catch {
+            // ignore
+        }
+
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+
+        const formattedEmail = user.email.toLowerCase().trim();
+        if (adminEmails.includes(formattedEmail)) {
+            setCurrentUser(user);
+            return user;
+        }
+
+        await signOut(auth);
+        throw new Error("Hesap oluşturuldu ancak bu panele erişim yetkiniz yok!");
+    }
+
     function logout() {
         return signOut(auth);
     }
 
     useEffect(() => {
+        setAuthTenantId(tenantId);
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
                 const formattedEmail = user.email.toLowerCase().trim();
@@ -56,12 +108,15 @@ export function AuthProvider({ children }) {
         });
 
         return unsubscribe;
-    }, []);
+    }, [tenantId]);
 
     const value = {
         currentUser,
         login,
-        logout
+        logout,
+        register,
+        tenantId,
+        setTenantId
     };
 
     return (

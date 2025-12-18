@@ -15,3 +15,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
+
+export function setAuthTenantId(tenantId) {
+    auth.tenantId = tenantId ? String(tenantId) : null;
+}

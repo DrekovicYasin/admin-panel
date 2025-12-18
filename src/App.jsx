@@ -5,6 +5,7 @@ import Layout from "./components/Layout";
 import Dashboard from "./pages/Dashboard";
 import BusinessList from "./pages/BusinessList";
 import Login from "./pages/Login";
+import Register from "./pages/Register";
 import Appointments from "./pages/Appointments";
 import UsersPage from "./pages/Users";
 import Settings from "./pages/Settings";
@@ -36,6 +37,7 @@ function App() {
                 <Routes>
                     {/* Herkese açık rota */}
                     <Route path="/login" element={<Login />} />
+                    <Route path="/register" element={<Register />} />
 
                     {/* Korumalı Rotalar (Layout içinde) */}
                     <Route path="/" element={

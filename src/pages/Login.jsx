@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { TENANTS } from "../config/tenants";
 import {
     Lock,
     Mail,
@@ -17,7 +18,7 @@ export default function Login() {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
 
-    const { login } = useAuth();
+    const { login, tenantId, setTenantId } = useAuth();
     const navigate = useNavigate();
 
     async function handleSubmit(e) {
@@ -26,7 +27,7 @@ export default function Login() {
         setLoading(true);
 
         try {
-            await login(email, password);
+            await login(email, password, tenantId);
             navigate("/");
         } catch (err) {
             console.error(err);
@@ -77,6 +78,7 @@ export default function Login() {
                         )}
 
                         <form onSubmit={handleSubmit} className="space-y-5">
+
 
                             {/* Email */}
                             <div>
@@ -140,6 +142,11 @@ export default function Login() {
                         {/* Footer */}
                         <div className="mt-6 text-center text-[11px] text-gray-400">
                             Bu panele yalnızca yetkili personel erişebilir.
+                        </div>
+                        <div className="mt-2 text-center text-[11px]">
+                            <Link to="/register" className="text-blue-600 hover:text-blue-700 font-semibold">
+                                Kayıt ol
+                            </Link>
                         </div>
                     </div>
                 </div>
