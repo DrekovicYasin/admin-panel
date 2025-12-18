@@ -8,16 +8,14 @@ export default function Support() {
     const [messages, setMessages] = useState([]);
     const [replyText, setReplyText] = useState("");
     const [loading, setLoading] = useState(true);
-    const [view, setView] = useState("open"); // 'open' veya 'closed'
+    const [view, setView] = useState("open");
 
-    // Otomatik scroll için referans
     const messagesEndRef = useRef(null);
 
     useEffect(() => {
         loadTickets();
     }, [view]);
 
-    // Mesajlar değişince en alta kaydır
     useEffect(() => {
         scrollToBottom();
     }, [messages]);
@@ -294,7 +292,6 @@ export default function Support() {
                             )}
                         </>
                     ) : (
-                        // BOŞ DURUM (HİÇBİR ŞEY SEÇİLMEDİ)
                         <div className="flex-1 flex flex-col items-center justify-center text-slate-300 select-none">
                             <div className="w-32 h-32 bg-slate-100 rounded-full flex items-center justify-center mb-6">
                                 <MessageSquare size={64} className="text-slate-300"/>

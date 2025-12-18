@@ -11,7 +11,6 @@ export default function Reviews() {
     useEffect(() => {
         async function fetchData() {
             const data = await getAllReviews(50);
-            // Çift kayıtları temizle
             const uniqueReviews = Array.from(new Map(data.map(item => [item.id, item])).values());
             setReviews(uniqueReviews);
             setLoading(false);
@@ -26,14 +25,13 @@ export default function Reviews() {
         const success = await deleteReview(selectedReview.referencePath);
         if (success) {
             setReviews(prev => prev.filter(r => r.id !== selectedReview.id));
-            setSelectedReview(null); // Seçimi kaldır
+            setSelectedReview(null);
             alert("Yorum silindi.");
         } else {
             alert("Silinirken hata oluştu.");
         }
     };
 
-    // Arama Filtresi
     const filteredReviews = reviews.filter(r =>
         (r.customerName && r.customerName.toLowerCase().includes(searchTerm.toLowerCase())) ||
         (r.businessName && r.businessName.toLowerCase().includes(searchTerm.toLowerCase())) ||
@@ -203,7 +201,6 @@ export default function Reviews() {
 
                         </div>
                     ) : (
-                        // BOŞ DURUM
                         <div className="text-center text-gray-400 select-none">
                             <div className="w-32 h-32 bg-white rounded-full flex items-center justify-center mb-6 shadow-sm mx-auto">
                                 <MessageSquare size={64} className="text-slate-200"/>

@@ -6,7 +6,6 @@ export default function Announcements() {
     const [list, setList] = useState([]);
     const [loading, setLoading] = useState(true);
 
-    // Form State
     const [form, setForm] = useState({ title: "", body: "", imageUrl: "", code: "" });
     const [sending, setSending] = useState(false);
 
@@ -28,7 +27,7 @@ export default function Announcements() {
         const success = await createAnnouncement(form.title, form.body, form.imageUrl, form.code);
         if (success) {
             alert("Duyuru yayınlandı! 📢");
-            setForm({ title: "", body: "", imageUrl: "", code: "" }); // Temizle
+            setForm({ title: "", body: "", imageUrl: "", code: "" });
             fetchData();
         } else {
             alert("Hata oluştu.");
@@ -44,7 +43,6 @@ export default function Announcements() {
         }
     };
 
-    // TEKRAR KULLAN (Formu doldurur)
     const handleRepublish = (item) => {
         setForm({
             title: item.title,

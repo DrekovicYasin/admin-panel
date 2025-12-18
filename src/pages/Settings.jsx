@@ -17,7 +17,6 @@ export default function Settings() {
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
 
-    // Yetkili Admin Listesi (Görsel amaçlı, AuthContext ile uyumlu)
     const adminList = [
         "yasingulsuyu@gmail.com",
         "ibrahim.yur@hotmail.com",

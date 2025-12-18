@@ -12,18 +12,15 @@ export default function Users() {
     const [loading, setLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState("");
 
-    // Seçili Kullanıcı State'leri
     const [selectedUser, setSelectedUser] = useState(null);
     const [detailsLoading, setDetailsLoading] = useState(false);
     const [activeTab, setActiveTab] = useState("profile"); // profile, reservations, favorites...
 
-    // Alt Veriler
     const [userReservations, setUserReservations] = useState([]);
     const [userFavorites, setUserFavorites] = useState([]);
     const [userNotifications, setUserNotifications] = useState([]);
     const [userSocials, setUserSocials] = useState([]);
 
-    // Bildirim Modal
     const [showNotifModal, setShowNotifModal] = useState(false);
     const [notifForm, setNotifForm] = useState({ title: "", body: "" });
     const [sending, setSending] = useState(false);
@@ -38,7 +35,6 @@ export default function Users() {
         fetchData();
     }, []);
 
-    // Arama İşlemi
     useEffect(() => {
         const results = users.filter(user =>
             (user.fullName && user.fullName.toLowerCase().includes(searchTerm.toLowerCase())) ||
@@ -47,13 +43,11 @@ export default function Users() {
         setFilteredUsers(results);
     }, [searchTerm, users]);
 
-    // KULLANICI SEÇİLİNCE
     const handleUserClick = async (user) => {
         setSelectedUser(user);
         setActiveTab("profile");
         setDetailsLoading(true);
 
-        // Alt verileri temizle
         setUserReservations([]);
         setUserFavorites([]);
         setUserNotifications([]);
@@ -86,7 +80,6 @@ export default function Users() {
         }
     };
 
-    // Bildirim Gönderme
     const handleSendNotification = async (e) => {
         e.preventDefault();
         if (!notifForm.title || !notifForm.body) return;
@@ -96,7 +89,6 @@ export default function Users() {
             alert("Bildirim gönderildi.");
             setShowNotifModal(false);
             setNotifForm({ title: "", body: "" });
-            // Listeye ekle (Fake update)
             setUserNotifications(prev => [{
                 title: notifForm.title,
                 body: notifForm.body,
@@ -365,7 +357,6 @@ export default function Users() {
 
                         </div>
                     ) : (
-                        // BOŞ DURUM
                         <div className="flex-1 flex flex-col items-center justify-center text-slate-300 select-none">
                             <div className="w-32 h-32 bg-slate-100 rounded-full flex items-center justify-center mb-6">
                                 <User size={64} className="text-slate-300"/>

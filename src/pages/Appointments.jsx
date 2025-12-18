@@ -16,8 +16,6 @@ export default function Appointments() {
         async function fetchData() {
             const data = await getAllAppointments(100);
 
-            // --- DÜZELTME: ÇİFT KAYITLARI TEMİZLE (UNIQUE YAP) ---
-            // Bu, aynı ID'li elemanların listede birden fazla görünmesini ve seçim hatasını engeller.
             const uniqueData = Array.from(new Map(data.map(item => [item.id, item])).values());
 
             setAppointments(uniqueData);
@@ -242,7 +240,6 @@ export default function Appointments() {
                             </div>
                         </div>
                     ) : (
-                        // BOŞ DURUM
                         <div className="flex-1 flex flex-col items-center justify-center text-slate-300">
                             <Calendar size={80} className="mb-4 text-slate-200"/>
                             <h3 className="text-xl font-bold text-slate-400">Detayları Görüntüle</h3>

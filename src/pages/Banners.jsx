@@ -8,7 +8,6 @@ export default function Banners() {
     const [sending, setSending] = useState(false);
     const [editingId, setEditingId] = useState(null);
 
-    // Form State
     const [form, setForm] = useState({
         imageUrl: "",
         title: "",

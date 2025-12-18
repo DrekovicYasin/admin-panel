@@ -9,20 +9,17 @@ import {
 } from "lucide-react";
 
 export default function BusinessList() {
-    // --- STATE'LER ---
     const [businesses, setBusinesses] = useState([]);
     const [filteredList, setFilteredList] = useState([]);
     const [loading, setLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState("");
-    const [listTab, setListTab] = useState("pending"); // 'pending' | 'active'
+    const [listTab, setListTab] = useState("pending");
 
-    // Seçili İşletme State'leri
     const [selectedBiz, setSelectedBiz] = useState(null);
-    const [selectedStore, setSelectedStore] = useState(null); // Patronun dükkanı
-    const [detailTab, setDetailTab] = useState("overview"); // overview, employees, services...
+    const [selectedStore, setSelectedStore] = useState(null);
+    const [detailTab, setDetailTab] = useState("overview");
     const [detailsLoading, setDetailsLoading] = useState(false);
 
-    // Alt Veriler
     const [employees, setEmployees] = useState([]);
     const [services, setServices] = useState([]);
     const [products, setProducts] = useState([]);
@@ -31,7 +28,6 @@ export default function BusinessList() {
         fetchBusinesses();
     }, []);
 
-    // Listeyi Çek
     const fetchBusinesses = async () => {
         setLoading(true);
         const data = await getBusinessOwners();
@@ -39,7 +35,6 @@ export default function BusinessList() {
         setLoading(false);
     };
 
-    // Listeyi Filtrele (Tab ve Arama)
     useEffect(() => {
         let list = listTab === "pending"
             ? businesses.filter(b => !b.isVerified)
@@ -54,22 +49,19 @@ export default function BusinessList() {
         setFilteredList(list);
     }, [businesses, listTab, searchTerm]);
 
-    // --- İŞLETME SEÇİLİNCE (EN KRİTİK YER) ---
     const handleSelectBusiness = async (biz) => {
         setSelectedBiz(biz);
         setDetailsLoading(true);
         setDetailTab("overview");
-        setSelectedStore(null); // Önceki dükkanı temizle
+        setSelectedStore(null);
 
         try {
-            // 1. Patronun dükkanını bul (Stores koleksiyonundan)
             const stores = await getUserBusinesses(biz.id);
 
             if (stores.length > 0) {
-                const store = stores[0]; // İlk dükkanı al (Birden fazla varsa selector yapılabilir)
+                const store = stores[0];
                 setSelectedStore(store);
 
-                // 2. O dükkanın alt verilerini çek (Paralel)
                 const [empData, servData, prodData] = await Promise.all([
                     getEmployees(biz.id, store.id),
                     getStoreServices(store.id),
@@ -80,7 +72,6 @@ export default function BusinessList() {
                 setServices(servData);
                 setProducts(prodData);
             } else {
-                // Dükkan açmamışsa boşalt
                 setEmployees([]);
                 setServices([]);
                 setProducts([]);
@@ -92,7 +83,6 @@ export default function BusinessList() {
         }
     };
 
-    // --- AKSİYONLAR ---
     const handleStatusChange = async (status) => {
         if (!selectedBiz) return;
         const action = status ? "ONAYLAMAK" : "ASKIYA ALMAK";
@@ -100,14 +90,11 @@ export default function BusinessList() {
 
         const success = await updateBusinessVerification(selectedBiz.id, status);
         if (success) {
-            // Listeyi güncelle
             const updatedList = businesses.map(b => b.id === selectedBiz.id ? { ...b, isVerified: status } : b);
             setBusinesses(updatedList);
 
-            // Seçiliyi de güncelle
             setSelectedBiz(prev => ({ ...prev, isVerified: status }));
 
-            // Eğer sekme değiştiren bir işlemse seçimi kaldırabiliriz veya tutabiliriz
             if (listTab !== (status ? 'active' : 'pending')) {
                 setSelectedBiz(null);
             }
@@ -429,7 +416,6 @@ export default function BusinessList() {
 
                         </div>
                     ) : (
-                        // BOŞ DURUM
                         <div className="flex-1 flex flex-col items-center justify-center text-slate-300 select-none">
                             <div className="w-32 h-32 bg-slate-100 rounded-full flex items-center justify-center mb-6">
                                 <Store size={64} className="text-slate-300"/>

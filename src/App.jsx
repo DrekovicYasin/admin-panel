@@ -19,7 +19,6 @@ import Support from "./pages/Support";
 
 const NotFound = () => <h1 className="text-2xl text-red-500 p-10">Sayfa Bulunamadı</h1>;
 
-// --- KORUMALI ROTA BİLEŞENİ ---
 function ProtectedRoute({ children }) {
     const { currentUser } = useAuth();
 

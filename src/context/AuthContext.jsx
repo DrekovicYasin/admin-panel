@@ -26,7 +26,6 @@ export function AuthProvider({ children }) {
 
         if (adminEmails.includes(formattedEmail)) {
             console.log("✅ Admin Onayı Verildi.");
-            // Hız sorunu için state'i manuel güncelliyoruz
             setCurrentUser(user);
             return user;
         } else {
@@ -59,7 +58,6 @@ export function AuthProvider({ children }) {
         return unsubscribe;
     }, []);
 
-    // HATA BURADAYDI: value değişkenini düzgün tanımladık
     const value = {
         currentUser,
         login,

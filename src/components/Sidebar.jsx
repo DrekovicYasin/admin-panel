@@ -26,7 +26,6 @@ export default function Sidebar() {
 
     ];
 
-    // Çıkış İşlemi
     const handleLogout = async () => {
         try {
             await logout();
